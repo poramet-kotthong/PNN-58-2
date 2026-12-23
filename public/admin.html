@@ -1,0 +1,105 @@
+<!doctype html><!-- PNN-HTML-3.0.0 12d23a252d30 -->
+
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin | PNN Attendance</title>
+    <link rel="stylesheet" href="style.css?v=12d23a252d30" />
+    <script defer src="release.js?v=12d23a252d30"></script>
+    <script defer src="app.js?v=12d23a252d30"></script>
+    <script defer src="qr.js?v=12d23a252d30"></script>
+    <script defer src="icons.js?v=12d23a252d30"></script>
+    <script defer src="overview.js?v=12d23a252d30"></script>
+    <script defer src="admin.js?v=12d23a252d30"></script>
+  </head>
+  <body>
+    <main id="login" class="login-shell">
+      <section class="card stack">
+        <a href="index.html" class="brand"
+          ><span class="brand-mark">PNN<img data-logo alt="โลโก้" hidden /></span
+          ><span class="brand-text"
+            ><strong data-site-name>PNN Attendance System 3.0</strong
+            ><small data-org
+              >ชมรมประสานงานนักศึกษาเพื่อน้องผู้ด้อยโอกาสทางการศึกษา มหาวิทยาลัยขอนแก่น</small
+            ></span
+          ></a
+        >
+        <div>
+          <h1>เข้าสู่ระบบผู้ดูแล</h1>
+          <p class="muted">จัดการกิจกรรม สมาชิก และรายงานการเข้าร่วม</p>
+        </div>
+        <form id="login-form" class="stack">
+          <label class="field"
+            ><span>ชื่อบัญชี</span
+            ><input
+              class="input"
+              id="username"
+              autocomplete="username"
+              required
+              placeholder="ชื่อบัญชีผู้ดูแล" /></label
+          ><label class="field"
+            ><span>รหัสผ่าน</span
+            ><input
+              class="input"
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="รหัสผ่าน" /></label
+          ><button class="btn wide" id="login-btn">เข้าสู่ระบบ</button>
+        </form>
+        <div id="login-error" class="notice error" hidden role="alert"></div>
+        <a href="index.html" class="center">← กลับหน้าเช็กชื่อ</a>
+      </section>
+    </main>
+    <div id="admin-app" class="app-shell" hidden>
+      <div id="overlay" class="overlay"></div>
+      <aside id="sidebar" class="sidebar">
+        <a href="index.html" class="brand"
+          ><span class="brand-mark">PNN<img data-logo alt="โลโก้" hidden /></span
+          ><span class="brand-text"><strong>PNN Attendance</strong><small>Admin Portal · 3.0</small></span></a
+        >
+        <nav id="sidebar-nav" class="nav-list" aria-label="เมนูผู้ดูแล"></nav>
+        <div class="sidebar-bottom">
+          <a href="list.html" class="nav-btn"><span class="nav-icon">☷</span> รายชื่อสดทีมทะเบียน</a
+          ><a href="live.html" class="nav-btn"><span class="nav-icon">◉</span> Live Dashboard</a
+          ><a href="index.html" class="nav-btn"><span class="nav-icon">↗</span> หน้าเช็กชื่อ</a>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="row">
+            <button class="theme" aria-label="ย่อหรือขยายเมนู" id="compact">☰</button
+            ><button id="mobile-menu" class="btn secondary small mobile-menu" aria-label="เปิดเมนู">
+              ☰
+            </button>
+            <div>
+              <small>PNN / ผู้ดูแล</small><strong id="top-title">ภาพรวมระบบ</strong
+              ><small id="top-event">กิจกรรมปัจจุบัน</small>
+            </div>
+          </div>
+          <div class="row">
+            <button class="theme" id="alerts" aria-label="การแจ้งเตือน"></button><span id="top-state"></span
+            ><button class="theme" data-theme-toggle aria-label="สลับโหมดสี">◐</button>
+            <div class="user-chip">
+              <div class="avatar">A</div>
+              <div><strong id="user-name"></strong><small id="user-role"></small></div>
+            </div>
+            <button id="change-password" class="btn secondary small">เปลี่ยนรหัสผ่าน</button
+            ><button id="logout" class="btn secondary small">ออกจากระบบ</button>
+          </div>
+        </header>
+        <main id="workspace" class="workspace-content" tabindex="-1"></main>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">จัดการข้อมูล</h2>
+        <button id="modal-close" class="btn secondary small" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>
