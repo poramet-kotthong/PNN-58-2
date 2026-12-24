@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {createEmulator}=require(process.env.PNN_BASELINE_EMULATOR?path.resolve(process.env.PNN_BASELINE_EMULATOR):'./emulator.cjs');
+const e=createEmulator();
+e.run('setup()');e.run('bootstrapAdmin()');
+let token='',calls=0,records=[];
+function ok(action,data={},t=token){calls++;const r=e.call(action,data,t);assert.ok(r.success,JSON.stringify(r));return r.data;}
+function measure(name,fn){e.zero();calls=0;const val=fn();const m={...e.metrics};
+  const services=Object.entries(m).filter(([k])=>!k.startsWith('cache')).reduce((n,[,v])=>n+v,0);
+  records.push({name,apiRequests:calls,...m,services,responseBytes:Buffer.byteLength(JSON.stringify(val??null))});return val;
+}
+const login=ok('login',{username:'admin',password:'test-only-password-123'});token=login.token;
+ok('saveDepartment',{department_name:'ฝ่าย A'});
+const data=Array.from({length:30},(_,i)=>({student_id:String(i+1).padStart(10,'0'),full_name:'สมาชิกทดสอบ '+i,department:'ฝ่าย A'}));
+measure('import 30 members',()=>ok('importStudents',{rows:data}));
+const eventId=measure('create event',()=>ok('saveEvent',{event_name:'งานทดสอบ',event_date:'2027-01-01',start_time:'08:00',late_time:'08:30',end_time:'10:00'})).id;
+measure('select event + 30-member snapshot',()=>ok('selectEvent',{eventId}));
+e.cache.clear();
+const boot=measure('check-in page cold',()=>ok('getActiveEvent',{},''));
+e.setTime('2027-01-01T01:00:20Z');
+measure('check-in page poll after 20s',()=>ok('getActiveEvent',{revision:boot.revision},''));
+const s=measure('student lookup',()=>ok('getStudentById',{eventId,studentId:data[0].student_id},''));
+const p={eventId,studentId:data[0].student_id,ticket:s.ticket};
+measure('check-in first',()=>ok('saveAttendance',p,''));
+measure('check-in repeat',()=>ok('saveAttendance',p,''));
+const live=measure('live cold after write',()=>ok('getDisplay',{},''));
+records[records.length-1].observedAttended=live.summary?.attended;
+if(e.run('RELEASE')==='4.0.0')assert.equal(live.summary.attended,1);
+e.setTime('2027-01-01T01:00:40Z');
+measure('live poll after 20s unchanged',()=>ok('getDisplay',{revision:live.revision},''));
+const is4=e.run('RELEASE')==='4.0.0';
+const dashboard=measure('dashboard first load',()=>is4?ok('getDashboard',{includeOptions:true}):[ok('getEvents',{limit:200,archived:'all'}),ok('getDashboard')]);
+measure('dashboard unchanged',()=>ok('getDashboard',{revision:dashboard.revision,includeOptions:false}));
+measure('report first page',()=>ok('getReport',{eventId,page:1,limit:25}));
+measure('bulk suspend 20 members',()=>ok('bulkStudents',{ids:data.slice(1,21).map(x=>x.student_id),status:'inactive'}));
+measure('save 4 system settings',()=>ok('saveSettings',{organization_name:'ชื่อใหม่',footer:'ท้ายเว็บ',site_name:'ระบบใหม่',live_groups:'true'}));
+console.log(JSON.stringify({version:e.run('RELEASE'),fixture:'30 members, 1 department, 1 event, 1 attendance, in-memory service doubles',records},null,2));
