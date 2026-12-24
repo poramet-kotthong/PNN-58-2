@@ -1,9 +1,0 @@
-.env
-.env.*
-!.env.example
-.netlify/
-node_modules/
-*.log
-test-results/
-playwright-report/
-.DS_Store
