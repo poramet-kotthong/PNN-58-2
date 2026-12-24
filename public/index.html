@@ -1,0 +1,151 @@
+<!doctype html><!-- PNN-HTML-4.0.0 d7dd6784eccb -->
+
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="ระบบเช็กชื่อกิจกรรมออนไลน์ PNN" />
+    <title>เช็กชื่อ | PNN Attendance</title>
+    <link rel="stylesheet" href="css/style.css?v=d7dd6784eccb" />
+    <script defer src="js/release.js?v=d7dd6784eccb"></script>
+    <script defer src="js/app.js?v=d7dd6784eccb"></script>
+    <script defer src="js/checkin.js?v=d7dd6784eccb"></script>
+  </head>
+  <body data-public="true">
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">PNN<img data-logo alt="โลโก้องค์กร" hidden /></span
+          ><span class="brand-text"
+            ><strong data-site-name>PNN Attendance System 4.0</strong
+            ><small data-org
+              >ชมรมประสานงานนักศึกษาเพื่อน้องผู้ด้อยโอกาสทางการศึกษา มหาวิทยาลัยขอนแก่น</small
+            ></span
+          ></a
+        >
+        <nav class="nav" aria-label="เมนูหลัก">
+          <a class="active" href="index.html" aria-current="page">เช็กชื่อ</a
+          ><a href="list.html">ผู้เข้าร่วม</a><a href="admin.html">ผู้ดูแลระบบ</a
+          ><button class="theme" data-theme-toggle aria-label="สลับโหมดสี">◐</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-label="กิจกรรมปัจจุบัน">
+        <img id="cover" class="hero-photo" alt="" hidden />
+        <div>
+          <div class="eyebrow">PNN &nbsp; / &nbsp; EVENT CHECK-IN</div>
+          <h1 id="event-name">กำลังโหลดกิจกรรม…</h1>
+          <p id="description" class="hero-description">กรุณารอสักครู่</p>
+          <div class="hero-meta">
+            <span id="event-date">วันที่ —</span><span id="event-hours">เวลา —</span><span id="late"></span
+            ><span id="came"></span>
+          </div>
+        </div>
+        <div class="clock-panel">
+          <span id="event-state" class="badge NO_EVENT">กำลังเชื่อมต่อ</span>
+          <div id="clock" class="clock">--:--:--</div>
+          <small>เวลาจากเซิร์ฟเวอร์ (ประเทศไทย)</small>
+          <hr class="rule" />
+          <div class="countdown"><span id="count-label">เวลาคงเหลือ</span><b id="countdown">—</b></div>
+        </div>
+      </section>
+      <div class="content-grid">
+        <div class="stack">
+          <section class="card">
+            <div id="checking">
+              <div class="step-label"><span>1</span> ตรวจสอบข้อมูลนักศึกษา</div>
+              <h2 id="welcome">เช็กชื่อเข้าร่วมกิจกรรม</h2>
+              <p class="muted">กรอกรหัสนักศึกษา 10 หลักเพื่อตรวจสอบสิทธิ์และยืนยันการเข้าร่วม</p>
+              <form id="lookup" class="stack spaced">
+                <label class="field"
+                  ><span>รหัสนักศึกษา</span
+                  ><input
+                    id="student-id"
+                    class="input id-input"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="11"
+                    placeholder="000000000-0"
+                    required
+                    disabled /></label
+                ><button id="find" class="btn wide" type="submit" disabled>ตรวจสอบข้อมูล →</button>
+              </form>
+              <div id="check-notice" class="notice" role="status">กำลังตรวจสอบสถานะระบบ…</div>
+            </div>
+            <div id="confirm" hidden>
+              <div class="step-label"><span>2</span> ยืนยันการเข้าร่วม</div>
+              <p class="muted">ตรวจสอบข้อมูลก่อนบันทึก</p>
+              <dl class="pairs" id="student-details"></dl>
+              <form id="submit-check" class="stack">
+                <label id="pin-group" class="field" hidden
+                  ><span>PIN ประจำกิจกรรม</span
+                  ><input
+                    id="pin"
+                    class="input"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="10"
+                    autocomplete="off" /></label
+                ><button id="save-check" class="btn wide">ยืนยันเช็กชื่อ</button
+                ><button id="back-check" type="button" class="btn secondary wide">
+                  ย้อนกลับ / แก้ไขรหัส
+                </button>
+                <div id="confirm-notice" role="status" class="notice" hidden></div>
+              </form>
+            </div>
+            <div id="receipt" hidden></div>
+          </section>
+          <section id="poster-card" class="card" hidden>
+            <h2>โปสเตอร์กิจกรรม</h2>
+            <img id="poster" class="poster" alt="โปสเตอร์กิจกรรม" hidden />
+          </section>
+        </div>
+        <aside class="stack">
+          <section class="card soft">
+            <h2>ขั้นตอนการเช็กชื่อ</h2>
+            <ol class="procedure">
+              <li>
+                <span class="num">1</span>
+                <div>
+                  <strong>ระบุรหัสนักศึกษา</strong>
+                  <p>ตรวจสอบสิทธิ์เข้าร่วมกิจกรรม</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">2</span>
+                <div>
+                  <strong>ยืนยันข้อมูล</strong>
+                  <p>กรอก PIN หากกิจกรรมกำหนด</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">3</span>
+                <div>
+                  <strong>รับผลการบันทึก</strong>
+                  <p>เก็บเวลาและรหัสอ้างอิงไว้ตรวจสอบ</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <section class="card">
+            <h3>ภาพรวมผู้เข้าร่วม</h3>
+            <p class="muted">ตรวจสอบภาพรวมการเข้าร่วมกิจกรรมปัจจุบัน</p>
+            <a class="btn secondary wide spaced" href="list.html">ดูการเข้าร่วม →</a
+            ><small id="contact"></small>
+          </section>
+        </aside>
+      </div>
+      <section id="announcement-section" class="spaced" hidden>
+        <h2>ประกาศข่าวสาร</h2>
+        <div id="announcements" class="announcements"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <span data-org>ชมรมประสานงานนักศึกษาเพื่อน้องผู้ด้อยโอกาสทางการศึกษา มหาวิทยาลัยขอนแก่น</span> ·
+      <span data-footer>PNN Attendance System 4.0</span>
+    </footer>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>
