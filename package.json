@@ -1,0 +1,17 @@
+{
+  "name": "pnn-attendance-system",
+  "version": "4.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/backend.test.cjs tests/system.test.cjs tests/optimization.test.cjs",
+    "test:browser": "node --test tests/browser.test.cjs",
+    "build": "node build.cjs",
+    "test:performance": "node tests/performance.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
